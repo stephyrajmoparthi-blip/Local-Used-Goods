@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Art Gallery E-commerce Design System
+Sophisticated color palette with gallery aesthetics
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core Gallery Colors */
+    --background: 30 8% 5%;
+    --foreground: 30 15% 95%;
+
+    --card: 30 10% 8%;
+    --card-foreground: 30 15% 95%;
+
+    --popover: 30 10% 8%;
+    --popover-foreground: 30 15% 95%;
+
+    /* Primary - Elegant Gold */
+    --primary: 45 85% 65%;
+    --primary-foreground: 30 8% 5%;
+
+    /* Secondary - Warm Cream */
+    --secondary: 45 25% 92%;
+    --secondary-foreground: 30 8% 5%;
+
+    /* Muted - Subtle Gallery Gray */
+    --muted: 30 6% 15%;
+    --muted-foreground: 30 15% 70%;
+
+    /* Accent - Rich Bronze */
+    --accent: 30 45% 45%;
+    --accent-foreground: 30 15% 95%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 30 15% 95%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 12%;
+    --ring: 45 85% 65%;
+
+    /* Gallery-specific Design Tokens */
+    --gallery-gold: 45 85% 65%;
+    --gallery-bronze: 30 45% 45%;
+    --gallery-cream: 45 25% 92%;
+    --gallery-charcoal: 30 8% 5%;
+    --gallery-muted: 30 6% 15%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(30 8% 5%) 0%, hsl(30 10% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(30 10% 8%) 0%, hsl(30 8% 6%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 85% 65%) 0%, hsl(30 45% 45%) 100%);
+
+    /* Shadows */
+    --shadow-elegant: 0 10px 25px -5px hsl(30 8% 5% / 0.4);
+    --shadow-card: 0 4px 20px -2px hsl(30 8% 5% / 0.3);
+    --shadow-gold: 0 0 30px hsl(45 85% 65% / 0.2);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light theme for gallery mode */
+  .light {
+    --background: 45 25% 97%;
+    --foreground: 30 8% 10%;
+
+    --card: 45 25% 99%;
+    --card-foreground: 30 8% 10%;
+
+    --popover: 45 25% 99%;
+    --popover-foreground: 30 8% 10%;
+
+    --primary: 30 45% 45%;
+    --primary-foreground: 45 25% 97%;
+
+    --secondary: 30 15% 88%;
+    --secondary-foreground: 30 8% 10%;
+
+    --muted: 30 10% 90%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 45 85% 55%;
+    --accent-foreground: 30 8% 10%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 45 25% 97%;
+
+    --border: 30 15% 85%;
+    --input: 30 15% 92%;
+    --ring: 30 45% 45%;
+
+    /* Override gradients for light mode */
+    --gradient-hero: linear-gradient(135deg, hsl(45 25% 97%) 0%, hsl(45 25% 99%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(45 25% 99%) 0%, hsl(45 25% 97%) 100%);
+    --shadow-elegant: 0 10px 25px -5px hsl(30 8% 10% / 0.1);
+    --shadow-card: 0 4px 20px -2px hsl(30 8% 10% / 0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-light;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  /* Gallery-specific styles */
+  .gallery-hero {
+    background: var(--gradient-hero);
+    min-height: 70vh;
+  }
+
+  .art-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-card);
+  }
+
+  .art-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elegant);
+    border-color: hsl(var(--primary));
+  }
+
+  .gold-accent {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-gallery {
+    background: var(--gradient-gold);
+    color: hsl(var(--primary-foreground));
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-gallery:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elegant), var(--shadow-gold);
+  }
+
+  /* Smooth animations */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(30px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+}
